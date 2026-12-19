@@ -107,6 +107,16 @@
       "deployedUrl": "https://openphysics.github.io/pasco-BLE-examples/examples/",
       "githubTopics": ["web-bluetooth", "pasco", "sensors", "data-collection", "physics"],
       "status": "active"
+    },
+    {
+      "name": "de2AlteraOptics",
+      "displayName": "DE2 Altera Optics",
+      "type": "app",
+      "language": ["TypeScript"],
+      "description": "Web interface for a DE2 FPGA coincidence counter used in undergraduate quantum-optics labs (singles A/B/C and coincidences AB/AC/BC, plus heralded g²(0)).",
+      "deployedUrl": "https://openphysics.github.io/de2AlteraOptics/",
+      "githubTopics": ["web-serial", "fpga", "coincidence-counter", "quantum-optics", "physics", "hardware"],
+      "status": "active"
     }
   ]
 }
