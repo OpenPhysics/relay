@@ -31,7 +31,7 @@
       "language": ["TypeScript"],
       "description": "Browser-based VPython editor using CodeMirror 6 and GlowScript VPython 3.2. Write and run VPython code in the browser with live 3D visualization.",
       "deployedUrl": "https://openphysics.github.io/pyro",
-      "githubTopics": ["vpython", "glowscript", "codemirror", "physics-simulation"],
+      "githubTopics": ["vpython", "glowscript", "codemirror", "physics-simulation", "3d", "education", "physics", "python"],
       "status": "active"
     },
     {
@@ -40,7 +40,7 @@
       "type": "library",
       "language": ["Python"],
       "description": "Python library for controlling the CD48 Coincidence Counter via USB serial. Supports Linux, macOS, and Windows.",
-      "githubTopics": ["physics", "hardware", "serial", "coincidence-counter"],
+      "githubTopics": ["cd48", "physics", "hardware", "serial", "coincidence-counter"],
       "status": "active"
     },
     {
