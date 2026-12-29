@@ -33,6 +33,9 @@ if [[ -n "${FLEET_ORG:-}${OPENPHYSICS_ORG:-}" ]]; then
   PAGES_BASE="${FLEET_PAGES_BASE:-https://${ORG,,}.github.io}"
 else
   PAGES_BASE="${FLEET_PAGES_BASE:-$(repos_pages_base)}"
+  # A null pagesBase still leaves per-repo Pages sites on the org's github.io
+  # host. Without this fallback those hosts would be rewritten to "".
+  PAGES_BASE="${PAGES_BASE:-https://${ORG,,}.github.io}"
 fi
 WORKSPACE="$(repos_workspace_root)"
 CATALOG="$(repos_catalog_path)"

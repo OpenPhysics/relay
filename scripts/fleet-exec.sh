@@ -220,7 +220,7 @@ for repo in $NAMES; do
   fi
 
   # Ignore an npm-install-created node_modules / lockfile churn unless the command
-  # touched the lockfile itself; node_modules is gitignored in every sim already.
+  # touched the lockfile itself; node_modules is gitignored in every repo already.
   if [[ -z "$(git -C "$workdir" status --porcelain)" ]]; then
     echo "  no changes"; cleanup_workdir; continue
   fi

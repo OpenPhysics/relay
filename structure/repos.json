@@ -28,8 +28,9 @@
       "name": "pyro",
       "displayName": "Pyro",
       "type": "app",
-      "language": ["JavaScript"],
+      "language": ["TypeScript"],
       "description": "Browser-based VPython editor using CodeMirror 6 and GlowScript VPython 3.2. Write and run VPython code in the browser with live 3D visualization.",
+      "deployedUrl": "https://openphysics.github.io/pyro",
       "githubTopics": ["vpython", "glowscript", "codemirror", "physics-simulation"],
       "status": "active"
     },
@@ -48,7 +49,8 @@
       "type": "library",
       "language": ["JavaScript"],
       "description": "JavaScript library for controlling the CD48 Coincidence Counter via the Web Serial API. Published to npm.",
-      "githubTopics": ["physics", "hardware", "web-serial", "coincidence-counter"],
+      "deployedUrl": "https://openphysics.github.io/jscd48-tmp",
+      "githubTopics": ["cd48", "physics", "hardware", "web-serial", "coincidence-counter"],
       "status": "archived"
     },
     {
@@ -57,7 +59,8 @@
       "type": "library",
       "language": ["TypeScript"],
       "description": "TypeScript library for controlling the CD48 Coincidence Counter via the Web Serial API. Published to npm.",
-      "githubTopics": ["physics", "hardware", "web-serial", "coincidence-counter"],
+      "deployedUrl": "https://openphysics.github.io/tscd48-tmp",
+      "githubTopics": ["cd48", "physics", "hardware", "web-serial", "coincidence-counter"],
       "status": "active"
     },
     {

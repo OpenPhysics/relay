@@ -20,12 +20,14 @@ requires editing a script.
 
 3. **Wire shared CI.** In the repo's `.github/workflows/ci.yml`, call relay's
    reusable workflows (see the [README](../README.md#shared-ci) for the exact
-   snippet). For an npm repo, use the script names `lint`, `check` (type-check),
-   `build`, and optionally `test`. `ci.yml` skips `lint`, `check`, and `test`
+   snippet). For an npm repo, use the script names `lint`, `check` (normally the
+   type-check), `build`, and optionally `test`. `ci.yml` skips `lint`, `check`, and `test`
    when that script is absent, and always runs `build`. Add
    `.github/dependabot.yml` from
-   [`config/dependabot-npm.yml`](../config/dependabot-npm.yml) or
-   [`config/dependabot-pip.yml`](../config/dependabot-pip.yml) — or run:
+   [`config/dependabot-npm.yml`](../config/dependabot-npm.yml),
+   [`config/dependabot-pip.yml`](../config/dependabot-pip.yml), or (for a repo
+   with no packages) [`config/dependabot-actions.yml`](../config/dependabot-actions.yml).
+   For npm and Python repos you can instead run:
 
    ```bash
    scripts/sync-dependabot.sh <Name>

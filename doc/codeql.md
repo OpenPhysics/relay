@@ -1,7 +1,9 @@
 # CodeQL across the fleet
 
-Every JavaScript/TypeScript repo calls the reusable workflow
-[`shared-codeql.yml`](../.github/workflows/shared-codeql.yml) from their `ci.yml`:
+Every JavaScript/TypeScript member repo calls the reusable workflow
+[`shared-codeql.yml`](../.github/workflows/shared-codeql.yml) from its `ci.yml`.
+This includes repos with their own custom CI. `relay` itself has no caller
+`ci.yml` and does not run CodeQL.
 
 ```yaml
 codeql:

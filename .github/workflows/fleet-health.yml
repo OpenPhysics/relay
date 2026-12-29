@@ -66,7 +66,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        sim: ${{ fromJson(needs.discover.outputs.matrix) }}
+        repo: ${{ fromJson(needs.discover.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v7.0.1
 
@@ -76,40 +76,40 @@ jobs:
           # See relay/README.md ("Node version").
           node-version: '26'
 
-      # Sims are cloned into a mktemp dir, so setup-node's lockfile-based cache does
-      # not apply. Cache the shared ~/.npm download dir per sim so repeat runs skip
+      # Repos are cloned into a mktemp dir, so setup-node's lockfile-based cache does
+      # not apply. Cache the shared ~/.npm download dir per repo so repeat runs skip
       # re-downloading the (largely shared) dependency set. The run_id in the primary
       # key makes every run save a fresh entry while restore-keys reuses the last one.
       - name: Cache npm downloads
         uses: actions/cache@v6.1.0
         with:
           path: ~/.npm
-          key: fleet-health-npm-${{ runner.os }}-${{ matrix.sim }}-${{ github.run_id }}
+          key: fleet-health-npm-${{ runner.os }}-${{ matrix.repo }}-${{ github.run_id }}
           restore-keys: |
-            fleet-health-npm-${{ runner.os }}-${{ matrix.sim }}-
+            fleet-health-npm-${{ runner.os }}-${{ matrix.repo }}-
             fleet-health-npm-${{ runner.os }}-
 
-      - name: Lint / type-check / build / test ${{ matrix.sim }}
+      - name: Lint / type-check / build / test ${{ matrix.repo }}
         env:
           GH_TOKEN: ${{ github.token }}
-          SIM: ${{ matrix.sim }}
+          REPO: ${{ matrix.repo }}
         run: |
           set -uo pipefail
           dir="$(mktemp -d)"
           trap 'rm -rf "$dir"' EXIT
-          if ! gh repo clone "${{ github.repository_owner }}/$SIM" "$dir" -- --depth 1 --quiet; then
-            echo "| $SIM | ❌ clone | — | — | — | — |" | tee "row-$SIM.md"
+          if ! gh repo clone "${{ github.repository_owner }}/$REPO" "$dir" -- --depth 1 --quiet; then
+            echo "| $REPO | ❌ clone | — | — | — | — |" | tee "row-$REPO.md"
             exit 1
           fi
           # pipefail so a failing probe still fails this step after tee writes the row.
-          scripts/fleet-health-repo.sh --name "$SIM" "$dir" | tee "row-$SIM.md"
+          scripts/fleet-health-repo.sh --name "$REPO" "$dir" | tee "row-$REPO.md"
 
       - name: Upload row
         if: always()
         uses: actions/upload-artifact@v7.0.2
         with:
-          name: health-row-${{ matrix.sim }}
-          path: row-${{ matrix.sim }}.md
+          name: health-row-${{ matrix.repo }}
+          path: row-${{ matrix.repo }}.md
           if-no-files-found: ignore
 
   report:

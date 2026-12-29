@@ -6,7 +6,7 @@ with `--apply` — need a token with write access to **those** repos.
 
 The workflow's default `GITHUB_TOKEN` is scoped to relay only, so it can clone public repos
 (enough for dry-runs and the read-only [`fleet-health.yml`](../.github/workflows/fleet-health.yml)
-and compliance audits) but **cannot** push to or open PRs in the sim repos. For that, supply a
+and compliance audits) but **cannot** push to or open PRs in the member repos. For that, supply a
 broader token.
 
 ```
@@ -24,7 +24,7 @@ choice for ongoing org-wide automation (short-lived tokens, not tied to a person
    (<https://github.com/settings/personal-access-tokens>).
 2. Set:
    - **Resource owner**: `OpenPhysics` (not your personal account).
-   - **Repository access**: *All repositories*, or *Only select repositories* and pick the sim
+   - **Repository access**: *All repositories*, or *Only select repositories* and pick the member
      repos listed in [`structure/repos.json`](../structure/repos.json).
    - **Repository permissions**:
      - **Contents** → **Read and write** (clone + push branches)
@@ -118,7 +118,7 @@ workflow scope`). Add it once:
 gh auth refresh -h github.com -s workflow
 ```
 
-This is separate from `FLEET_PAT` (which governs writes to the *target* sim repos); it only affects
+This is separate from `FLEET_PAT` (which governs writes to the *target* member repos); it only affects
 pushing workflow edits to relay from your machine.
 
 ## Safety notes

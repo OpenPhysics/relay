@@ -35,13 +35,13 @@ the workspace checkout.
 | [`check-repo-compliance.sh`](check-repo-compliance.sh) | README/license/CI/Dependabot/Node-pin compliance for one repo |
 | [`check-node-version.sh`](check-node-version.sh) | Assert fleet Node major agrees across workflows and npm `package.json` pins (`engines`, `devEngines`, `@types/node` when present) |
 | [`fleet-health-repo.sh`](fleet-health-repo.sh) | Probe one npm checkout (`lint`, `check`/`typecheck`, `build`, `test`) and print a health-table row |
-| [`sync-dependabot.sh`](sync-dependabot.sh) | Copy Dependabot configs from `config/` to catalog npm/pip repos (by `language`) |
+| [`sync-dependabot.sh`](sync-dependabot.sh) | Copy Dependabot configs from `config/` to catalog npm/pip repos (by `language`), `relay` (npm), and `.github` (actions only) |
 
 ## parse-repos.sh
 
 Primary entry point for agents. Reads `structure/repos.json` and adds computed fields:
 
-- `githubHomepage` — `deployedUrl` if set, else `<pagesBase>/<name>` when the catalog sets a
+- `githubHomepage` — `deployedUrl` without a trailing slash if set, else `<pagesBase>/<name>` when the catalog sets a
   fleet-wide `pagesBase`, else `null`
 - `localPath` — sibling directory in the workspace checkout
 - `localExists` — whether that directory is present locally
@@ -93,8 +93,8 @@ scripts/clone-fleet.sh --type library --update
 scripts/clone-fleet.sh --dry-run --https
 ```
 
-Reuses the same catalog filters as `parse-repos.sh` (`--type`, `--status`, `--only NAME`,
-`--skip NAME`). Clones over SSH by default; `--https` for token/anonymous use.
+Reuses the same catalog filters as `parse-repos.sh` (`--type`, `--status`) and adds
+`--only NAME` and `--skip NAME`. Clones over SSH by default; `--https` for token/anonymous use.
 
 ## opgit
 
@@ -180,7 +180,8 @@ source of truth; the topic set is replaced). A row with neither leaves topics un
 
 GitHub **Description** prefers `shortDescription` when set, otherwise
 `description`. Descriptions longer than 350 characters are truncated with a
-warning (GitHub's API limit). Topics are capped at 20 (GitHub's limit).
+warning (GitHub's API limit). Topics are capped at 20 (GitHub's limit). A repo with
+`type: "template"` is also marked as a GitHub template repository.
 
 ## sync-github-settings.sh
 
@@ -204,8 +205,10 @@ instead of inspecting a mature repo by hand.
 
 Rewrites org-qualified references (CI badges, LICENSE/CONTRIBUTING links, `package.json`
 repository URLs, `uses:` calls into relay, …) in member repos to match the catalog's
-`organization` / `pagesBase`. Useful after an org rename — a one-field catalog edit followed by
-one run of this script.
+`organization` / `pagesBase`. When `pagesBase` is `null`, Pages links use
+`https://<organization>.github.io`; set `FLEET_PAGES_BASE` to override it. Useful after an org
+rename — a one-field catalog edit followed by one run of this script. Any old `deployedUrl`
+values in the catalog still need updating by hand.
 
 ```bash
 scripts/sync-repo-docs.sh --from OldOrg --dry-run    # preview every change
@@ -222,7 +225,7 @@ and runnable locally:
 
 ```bash
 scripts/check-repos-catalog.sh   # repos.json matches its JSON Schema + fleet invariants
-scripts/check-node-version.sh    # all setup-node workflows declare the same Node version
+scripts/check-node-version.sh    # setup-node workflows and npm `package.json` pins agree on the Node version
 scripts/check-uncataloged.sh     # every org repo on GitHub is in the catalog
 ```
 

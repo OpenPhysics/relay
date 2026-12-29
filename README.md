@@ -26,7 +26,8 @@ automation scripts, the Dependabot templates, and the machine-readable repositor
 | [`.github/workflows/relay-selfcheck.yml`](.github/workflows/relay-selfcheck.yml) | Validate relay's own invariants (catalog schema, Node-version sync, script syntax) |
 | [`scripts/`](scripts/) | Repo catalog tools (`parse-repos.sh`, `clone-fleet.sh`, `check-uncataloged.sh`), `opgit`, compliance checks, Dependabot/metadata/docs sync ([`scripts/README.md`](scripts/README.md)) |
 | [`tests/`](tests/) | bats tests for the compliance and fleet-health scripts (`npm test`) |
-| [`config/`](config/) | Canonical Dependabot and GitHub-repo-settings baselines |
+| [`config/dependabot-npm.yml`](config/dependabot-npm.yml), [`dependabot-pip.yml`](config/dependabot-pip.yml), [`dependabot-actions.yml`](config/dependabot-actions.yml) | Canonical Dependabot templates for npm, Python, and actions-only repos |
+| [`config/github-repo-baseline.json`](config/github-repo-baseline.json) | Canonical GitHub repo settings baseline |
 | [`structure/repos.json`](structure/repos.json) | Machine-readable catalog of org repositories |
 | [`structure/repos.schema.json`](structure/repos.schema.json) | JSON Schema for the catalog |
 | [`doc/add-repo.md`](doc/add-repo.md) | Checklist for adding a repo to the catalog |
@@ -61,12 +62,15 @@ Optional compliance checking:
       repo-name: ${{ github.event.repository.name }}
 ```
 
-`ci.yml` runs these npm scripts when the caller defines them: `lint`, `check` (type-check; a
-`typecheck` script is accepted until the repo adds `check`), `test`, and `build`. A missing
-`lint`, `check` / `typecheck`, or `test` script is skipped. `build` always runs. Pass
-`run-tests: "true"` to force tests on (e.g. before a test script exists) or `run-tests: "false"`
-to opt out. `ci.yml` is npm-specific; a Python repo (e.g. `pycd48`) runs its own CI, wiring in
-`shared-dependency-review.yml` / `shared-codeql.yml` directly if useful.
+`ci.yml` runs these npm scripts when the caller defines them: `lint`, `check` (canonically the
+type-check; a `typecheck` script is accepted until the repo adds `check`), `test`, and `build`. A
+missing `lint`, `check` / `typecheck`, or `test` script is skipped. `build` always runs. CI runs
+`check` whatever it contains: in `pyro` it is `biome check .` and the TypeScript check runs inside
+`build`. Pass `run-tests: "true"` to force tests on (e.g. before a test script exists) or
+`run-tests: "false"` to opt out. `ci.yml` is npm-specific; a Python repo (e.g. `pycd48`) runs its
+own CI. An npm repo that needs custom steps (e.g. `tscd48-tmp`, `pasco-BLE-examples`,
+`de2AlteraOptics`) keeps its own `ci.yml` and wires in `shared-dependency-review.yml` /
+`shared-codeql.yml` directly.
 
 Pages deploy, for repos that publish to GitHub Pages. Callers use `push` to `main` **and**
 `workflow_dispatch`, so a site can be published without waiting for a push:
@@ -91,15 +95,17 @@ jobs:
 ## Compliance workflow
 
 [`shared-compliance-check.yml`](.github/workflows/shared-compliance-check.yml) runs weekly (Mondays 06:00 UTC)
-and on manual dispatch. It reads [`structure/repos.json`](structure/repos.json), clones each catalog repo,
+and on manual dispatch. It reads [`structure/repos.json`](structure/repos.json), clones each catalog repo
+with `status` `active`, `draft`, or `wip` (skipping `relay` itself, `archived`, and `template`),
 and runs [`scripts/check-repo-compliance.sh`](scripts/check-repo-compliance.sh). Because the fleet spans
 multiple languages and repo shapes, this check is deliberately light and mostly **warns** rather than
 fails:
 
-- **README & license** — `README.md` present and non-empty (fail); a `LICENSE` file (warn).
-- **CI wiring** — `ci.yml` calls this repo's reusable `ci.yml`, `shared-dependency-review.yml`, and
-  `shared-codeql.yml` (warn if missing or not yet wired); `.github/dependabot.yml` present for
-  npm/Python repos (warn).
+- **README & license** — `README.md` present and non-empty (fail); a `LICENSE`, `LICENSE.md`, or `LICENSE.txt` file (warn).
+- **CI wiring** — a repo's `ci.yml` calls this repo's reusable `ci.yml` (warn if the file is
+  missing or does not call it). Only when that call is present does the check also warn about a
+  missing `shared-dependency-review.yml` or `shared-codeql.yml` call. A repo with its own CI gets
+  just the one warning. `.github/dependabot.yml` must be present for npm/Python repos (warn).
 - **Node pins** — for npm repos, `engines.node` is `>=26` and `devEngines.runtime` requires Node
   `>=26` with `onFail: "error"` (fail). When `@types/node` is a dependency, its major must be 26 too.
 - **GitHub security** (when `gh` is authenticated) — Dependabot vulnerability alerts + security
@@ -120,7 +126,8 @@ scripts/check-repo-compliance.sh /path/to/repo
 (`displayName`, `type`, `language`, `description`, optional `deployedUrl` / `githubTopics` /
 `shortDescription`, `status`). Schema: [`structure/repos.schema.json`](structure/repos.schema.json)
 (validated by [`scripts/check-repos-catalog.sh`](scripts/check-repos-catalog.sh)). The compliance
-workflow and the catalog scripts consume this file. See [`scripts/README.md`](scripts/README.md)
+workflow and the catalog scripts consume this file. A `status` of `archived` excludes a repo
+from the fleet-health and compliance audits; it does not archive the repository on GitHub. See [`scripts/README.md`](scripts/README.md)
 for the full tooling reference:
 
 ```bash
@@ -153,7 +160,7 @@ Cross-repo automation, all driven from the catalog:
   publishing a pass/fail table to the job summary. A missing script is a skip. Read-only;
   surfaces a repo broken by a shared-workflow or dependency change.
 - **Compliance audit** — [`shared-compliance-check.yml`](.github/workflows/shared-compliance-check.yml)
-  audits README/CI/Dependabot wiring across the org, fanning out one matrix job per repo and
+  audits README/CI/Dependabot wiring across the org, fanning out one matrix job per audited repo and
   aggregating a single pass/fail table (see above).
 - **Everyday git fan-out** — [`doc/fleet-git.md`](doc/fleet-git.md) is a cheat sheet for running
   git across your local checkouts (`pull all`, `push all`, `status all`), built on
@@ -190,4 +197,5 @@ npm repos must keep:
 
 [`scripts/check-repo-compliance.sh`](scripts/check-repo-compliance.sh) fails a repo whose pins
 drift. Prefer no `.nvmrc` / `.node-version`; if present, the major must match the fleet.
+Only `check-node-version.sh` checks those two files.
 Python repos (`pycd48`, `vscene2d`) and `.github` do not run Node.

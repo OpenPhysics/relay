@@ -2,7 +2,7 @@ name: Security audit
 description: >
   Run `npm audit` and write a summary. Fails only on high/critical vulnerabilities in
   DIRECT dependencies; transitive-only highs/criticals are reported as a non-blocking
-  warning so one upstream advisory does not red-wall every sim at once.
+  warning so one upstream advisory does not red-wall every repo at once.
 
 inputs:
   audit-level:
@@ -44,7 +44,7 @@ runs:
         // dependencies. Transitive-only highs/criticals (e.g. an upstream
         // advisory against a dep pulled in by vite/tsx) are reported as a
         // non-blocking warning so a single ecosystem advisory does not red-wall
-        // every sim at once. Resolve them via the offending dep's update.
+        // every repo at once. Resolve them via the offending dep's update.
         const vulns = audit.vulnerabilities ?? {};
         const direct = [];
         const transitive = [];

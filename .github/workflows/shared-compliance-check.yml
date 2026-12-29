@@ -19,7 +19,7 @@ jobs:
     # When invoked via `uses:` the event is the caller's (push/pull_request/schedule),
     # never 'workflow_call'; run for those. The fleet-audit path below only makes
     # sense in relay itself (it needs structure/repos.json), so dispatch/schedule in
-    # any other repo — e.g. a sim's weekly cron — takes the single-repo path too.
+    # any other repo — e.g. a member repo's weekly cron — takes the single-repo path too.
     if: github.repository != format('{0}/relay', github.repository_owner) || (github.event_name != 'workflow_dispatch' && github.event_name != 'schedule')
     runs-on: ubuntu-latest
     steps:
@@ -76,27 +76,27 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        sim: ${{ fromJson(needs.discover-all.outputs.matrix) }}
+        repo: ${{ fromJson(needs.discover-all.outputs.matrix) }}
     steps:
       - name: Check out relay for the compliance script
         uses: actions/checkout@v7.0.1
 
-      - name: Audit ${{ matrix.sim }}
+      - name: Audit ${{ matrix.repo }}
         env:
           GH_TOKEN: ${{ github.token }}
-          SIM: ${{ matrix.sim }}
+          REPO: ${{ matrix.repo }}
         run: |
           set -uo pipefail
           WORKDIR=$(mktemp -d)
-          if ! gh repo clone "${{ github.repository_owner }}/$SIM" "$WORKDIR" -- --depth 1 --quiet; then
-            echo "| $SIM | ❌ clone |" > "row-$SIM.md"
+          if ! gh repo clone "${{ github.repository_owner }}/$REPO" "$WORKDIR" -- --depth 1 --quiet; then
+            echo "| $REPO | ❌ clone |" > "row-$REPO.md"
             exit 1
           fi
-          if GITHUB_REPOSITORY="${{ github.repository_owner }}/$SIM" ./scripts/check-repo-compliance.sh "$WORKDIR"; then
-            echo "| $SIM | ✅ |" > "row-$SIM.md"
+          if GITHUB_REPOSITORY="${{ github.repository_owner }}/$REPO" ./scripts/check-repo-compliance.sh "$WORKDIR"; then
+            echo "| $REPO | ✅ |" > "row-$REPO.md"
             rc=0
           else
-            echo "| $SIM | ❌ |" > "row-$SIM.md"
+            echo "| $REPO | ❌ |" > "row-$REPO.md"
             rc=1
           fi
           rm -rf "$WORKDIR"
@@ -106,8 +106,8 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7.0.2
         with:
-          name: compliance-row-${{ matrix.sim }}
-          path: row-${{ matrix.sim }}.md
+          name: compliance-row-${{ matrix.repo }}
+          path: row-${{ matrix.repo }}.md
           if-no-files-found: ignore
 
   report-all:
@@ -141,11 +141,11 @@ jobs:
             exit 1
           fi
           if [ "${{ needs.audit.result }}" != "success" ] && [ "${{ needs.audit.result }}" != "skipped" ]; then
-            echo "One or more simulations failed compliance — see the table above." >&2
+            echo "One or more repositories failed compliance — see the table above." >&2
             exit 1
           fi
           if find rows -name '*.md' -exec cat {} + 2>/dev/null | grep -q '❌'; then
-            echo "One or more simulations failed compliance — see the table above." >&2
+            echo "One or more repositories failed compliance — see the table above." >&2
             exit 1
           fi
 
