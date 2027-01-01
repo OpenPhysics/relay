@@ -58,7 +58,7 @@
       "displayName": "cd48-ts",
       "type": "library",
       "language": ["TypeScript"],
-      "description": "TypeScript library for controlling the CD48 Coincidence Counter via the Web Serial API.",
+      "description": "TypeScript library for controlling the CD48 Coincidence Counter via the Web Serial API. Published to npm as @openphysics/cd48.",
       "deployedUrl": "https://openphysics.github.io/cd48-ts",
       "githubTopics": ["cd48", "physics", "hardware", "web-serial", "coincidence-counter"],
       "status": "active"
