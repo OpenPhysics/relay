@@ -7,7 +7,7 @@ name: Fleet Health
 # uses the default token to clone public repos.
 #
 # npm-only: it runs `npm ci`/`npm run <script>`, so only repos whose language
-# includes JavaScript or TypeScript are in scope (Python repos like pycd48
+# includes JavaScript or TypeScript are in scope (Python repos like cd48-py
 # aren't covered here).
 #
 # Runs one repo per matrix job so they execute in parallel with isolated logs;

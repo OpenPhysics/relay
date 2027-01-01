@@ -67,8 +67,8 @@ type-check; a `typecheck` script is accepted until the repo adds `check`), `test
 missing `lint`, `check` / `typecheck`, or `test` script is skipped. `build` always runs. CI runs
 `check` whatever it contains: in `pyro` it is `biome check .` and the TypeScript check runs inside
 `build`. Pass `run-tests: "true"` to force tests on (e.g. before a test script exists) or
-`run-tests: "false"` to opt out. `ci.yml` is npm-specific; a Python repo (e.g. `pycd48`) runs its
-own CI. An npm repo that needs custom steps (e.g. `tscd48-tmp`, `pasco-BLE-examples`,
+`run-tests: "false"` to opt out. `ci.yml` is npm-specific; a Python repo (e.g. `cd48-py`) runs its
+own CI. An npm repo that needs custom steps (e.g. `cd48-ts`, `pasco-BLE-examples`,
 `de2AlteraOptics`) keeps its own `ci.yml` and wires in `shared-dependency-review.yml` /
 `shared-codeql.yml` directly.
 
@@ -198,4 +198,4 @@ npm repos must keep:
 [`scripts/check-repo-compliance.sh`](scripts/check-repo-compliance.sh) fails a repo whose pins
 drift. Prefer no `.nvmrc` / `.node-version`; if present, the major must match the fleet.
 Only `check-node-version.sh` checks those two files.
-Python repos (`pycd48`, `vscene2d`) and `.github` do not run Node.
+Python repos (`cd48-py`, `vscene2d`) and `.github` do not run Node.

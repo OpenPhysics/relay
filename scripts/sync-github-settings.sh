@@ -37,7 +37,7 @@ Requires: gh auth login (repo scope), jq, python3.
 
 Examples:
   scripts/sync-github-settings.sh --check
-  scripts/sync-github-settings.sh --apply --repo pycd48
+  scripts/sync-github-settings.sh --apply --repo cd48-py
   scripts/sync-github-settings.sh --apply
   scripts/sync-github-settings.sh --apply --dry-run --type library
 EOF

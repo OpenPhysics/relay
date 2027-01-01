@@ -94,7 +94,7 @@ scopes cleanly to the installed repos.
 
    ```bash
    gh workflow run fleet-exec.yml --repo OpenPhysics/relay -f target=library -f check_auth=true
-   # or a single repo: -f only=pycd48 -f check_auth=true
+   # or a single repo: -f only=cd48-py -f check_auth=true
    # locally: scripts/fleet-exec.sh --type library --check-auth
    ```
 

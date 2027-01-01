@@ -5,7 +5,7 @@
 #   parse-repos.sh names
 #   parse-repos.sh names --type library
 #   parse-repos.sh list --format json --type library
-#   parse-repos.sh get pycd48
+#   parse-repos.sh get cd48-py
 #   parse-repos.sh paths --type library --require-local
 #   parse-repos.sh for-each --type library -- echo "$REPO_NAME $REPO_HOMEPAGE"
 set -euo pipefail

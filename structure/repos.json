@@ -35,8 +35,8 @@
       "status": "active"
     },
     {
-      "name": "pycd48",
-      "displayName": "pycd48",
+      "name": "cd48-py",
+      "displayName": "cd48-py",
       "type": "library",
       "language": ["Python"],
       "description": "Python library for controlling the CD48 Coincidence Counter via USB serial. Supports Linux, macOS, and Windows.",
@@ -44,22 +44,22 @@
       "status": "active"
     },
     {
-      "name": "jscd48-tmp",
+      "name": "cd48-js",
       "displayName": "jscd48",
       "type": "library",
       "language": ["JavaScript"],
       "description": "JavaScript library for controlling the CD48 Coincidence Counter via the Web Serial API. Published to npm.",
-      "deployedUrl": "https://openphysics.github.io/jscd48-tmp",
+      "deployedUrl": "https://openphysics.github.io/cd48-js",
       "githubTopics": ["cd48", "physics", "hardware", "web-serial", "coincidence-counter"],
       "status": "archived"
     },
     {
-      "name": "tscd48-tmp",
+      "name": "cd48-ts",
       "displayName": "tscd48",
       "type": "library",
       "language": ["TypeScript"],
       "description": "TypeScript library for controlling the CD48 Coincidence Counter via the Web Serial API. Published to npm.",
-      "deployedUrl": "https://openphysics.github.io/tscd48-tmp",
+      "deployedUrl": "https://openphysics.github.io/cd48-ts",
       "githubTopics": ["cd48", "physics", "hardware", "web-serial", "coincidence-counter"],
       "status": "active"
     },

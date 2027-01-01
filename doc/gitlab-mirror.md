@@ -94,7 +94,7 @@ it up. Run it by hand with:
 ```bash
 gh workflow run gitlab-mirror.yml --repo OpenPhysics/relay
 gh workflow run gitlab-mirror.yml --repo OpenPhysics/relay -f mode=check
-gh workflow run gitlab-mirror.yml --repo OpenPhysics/relay -f only=pycd48
+gh workflow run gitlab-mirror.yml --repo OpenPhysics/relay -f only=cd48-py
 ```
 
 Or from a local cron / launchd job:
@@ -113,7 +113,7 @@ scripts/sync-gitlab-mirror.sh --check
 ```
 
 ```
-==== pycd48 -> OpenPhysics/pycd48 ====
+==== cd48-py -> OpenPhysics/cd48-py ====
   in sync (14 ref(s))
 ==== pyro -> OpenPhysics/pyro ====
   STALE — 2 ref(s) differ from GitHub
@@ -126,9 +126,9 @@ Summary: 5 repo(s) — 4 in sync, 1 stale, 0 missing, 0 unreadable.
 The mirror is a normal git repo, so recovery is a clone and a push:
 
 ```bash
-git clone --mirror https://gitlab.com/OpenPhysics/pycd48.git
-cd pycd48.git
-git push --mirror git@github.com:OpenPhysics/pycd48.git   # into a fresh, empty repo
+git clone --mirror https://gitlab.com/OpenPhysics/cd48-py.git
+cd cd48-py.git
+git push --mirror git@github.com:OpenPhysics/cd48-py.git   # into a fresh, empty repo
 ```
 
 Then re-run the fleet onboarding for the restored repo (settings, metadata, Dependabot):

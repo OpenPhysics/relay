@@ -57,7 +57,7 @@ scripts/parse-repos.sh names --type library
 scripts/parse-repos.sh list --format json --type library
 
 # One repo
-scripts/parse-repos.sh get pycd48
+scripts/parse-repos.sh get cd48-py
 
 # Local checkout paths for repos that exist on disk
 scripts/parse-repos.sh paths --type library --require-local
@@ -171,7 +171,7 @@ Updates GitHub **Description**, **Website**, and **topics** from `repos.json`:
 ```bash
 scripts/sync-github-metadata.sh --dry-run
 scripts/sync-github-metadata.sh
-scripts/sync-github-metadata.sh --repo pycd48
+scripts/sync-github-metadata.sh --repo cd48-py
 scripts/sync-github-metadata.sh --type library
 ```
 
@@ -262,9 +262,9 @@ OpenPhysics/
   relay/            ← this repo
   .github/
   pyro/
-  pycd48/
-  jscd48-tmp/
-  tscd48-tmp/
+  cd48-py/
+  cd48-js/
+  cd48-ts/
   ...
 ```
 

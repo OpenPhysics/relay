@@ -22,7 +22,7 @@ and point the config schema at a matching URL:
 
 If the package moves to `2.5.13` but `$schema` stays on `2.5.11` / `2.5.12`, editors and
 `biome check` can warn or disagree with the installed CLI. We have hit this repeatedly on
-fleet Dependabot PRs (`pyro`, `tscd48-tmp`, …).
+fleet Dependabot PRs (`pyro`, `cd48-ts`, …).
 
 ## Checklist when reviewing a Biome bump
 
