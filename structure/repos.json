@@ -45,20 +45,20 @@
     },
     {
       "name": "cd48-js",
-      "displayName": "jscd48",
+      "displayName": "cd48-js",
       "type": "library",
       "language": ["JavaScript"],
-      "description": "JavaScript library for controlling the CD48 Coincidence Counter via the Web Serial API. Published to npm.",
+      "description": "JavaScript library for controlling the CD48 Coincidence Counter via the Web Serial API.",
       "deployedUrl": "https://openphysics.github.io/cd48-js",
       "githubTopics": ["cd48", "physics", "hardware", "web-serial", "coincidence-counter"],
       "status": "archived"
     },
     {
       "name": "cd48-ts",
-      "displayName": "tscd48",
+      "displayName": "cd48-ts",
       "type": "library",
       "language": ["TypeScript"],
-      "description": "TypeScript library for controlling the CD48 Coincidence Counter via the Web Serial API. Published to npm.",
+      "description": "TypeScript library for controlling the CD48 Coincidence Counter via the Web Serial API.",
       "deployedUrl": "https://openphysics.github.io/cd48-ts",
       "githubTopics": ["cd48", "physics", "hardware", "web-serial", "coincidence-counter"],
       "status": "active"
